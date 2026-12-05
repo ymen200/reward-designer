@@ -1,54 +1,60 @@
-# Welcome to your Lovable project
+# 🤖 Reward Designer
 
-This project was built with [Lovable](https://lovable.dev).
+**You can't control the robot. You can only choose what it gets rewarded for.**
 
-## Build with Lovable
+### [▶ Play it in your browser](https://ymen200.github.io/reward-designer/)
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Set the rewards, train the agent, and see what it learns. It follows your points, not your intentions.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## How to play
 
-## Development
+1. Pick a level.
+2. Set the rewards for the exit, the trap, the coin and each move.
+3. Press **Train** and watch the arrows and learning chart change.
+4. Press **Run** to see the trained robot.
+5. Didn't pass? Change the rewards and try again.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Levels
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+| Level | Goal | What it shows |
+|:--|:--|:--|
+| 01 Escape | Reach the exit | Rewards shape behaviour |
+| 02 Greed | Keep collecting the coin without leaving | Reward hacking |
+
+## How it learns
+
+The robot uses **tabular Q-learning**. It keeps a score for each move in each square and updates it after every step:
+
+```text
+Q(s, a) ← Q(s, a) + α · [ r + γ · max Q(s', a') − Q(s, a) ]
+```
+
+| Symbol | Meaning |
+|:--|:--|
+| `s`, `a` | Current square and chosen move |
+| `r` | Reward received (the part you design) |
+| `s'`, `a'` | Next square and its possible moves |
+| `α` | Learning rate |
+| `γ` | How much future rewards count |
+
+It sometimes tries random moves to explore. Training runs entirely in your browser, with no server or API key.
+
+## Run locally
+
+```bash
+git clone https://github.com/ymen200/reward-designer.git
+cd reward-designer
+npm install
 npm run dev
 ```
 
 ## Built with
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+TypeScript · GitHub Actions · GitHub Pages
 
-## GitHub Pages
+Game concept by me, built with the help of [Lovable](https://lovable.dev).
 
-The included GitHub Action publishes the frontend-only game at
-`https://YOUR-USERNAME.github.io/reward-designer/`. No server, database,
-or API keys are needed.
+## Author
 
-1. In Lovable, open **Project settings → Git** and connect GitHub. Lovable creates
-   a new repository; it cannot connect an existing repository.
-2. On GitHub, rename that repository to **reward-designer** if needed
-   (**Settings → General → Repository name**). Renaming on GitHub preserves Lovable sync.
-3. For free GitHub Pages hosting, make the repository **public**. Private-repository
-   Pages requires an eligible paid GitHub plan.
-4. In the repository, select **Settings → Pages → Source → GitHub Actions**.
-5. Open **Actions → Deploy Reward Designer to GitHub Pages → Run workflow**.
-   Subsequent pushes to `main` deploy automatically. If your synced branch has
-   another name, update the workflow's `branches` entry to match it.
-6. When the workflow succeeds, open the URL shown in the deployment.
-
-The workflow sets `GITHUB_PAGES=true`, builds static HTML and assets in
-`dist/client`, and uploads only those files. It verifies that the HTML exists
-before deploying. Lovable preview and publishing retain their usual setup.
-
-Connecting Git sync and enabling Pages must be done by the repository owner in
-the respective settings; adding this workflow alone does not publish the site.
+**Aymen Ouerghi**, AI engineering student at ESPRIT
+[GitHub](https://github.com/ymen200) · [LinkedIn](https://www.linkedin.com/in/aymen-ouerghi-980bba246)
